@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Guide to Python for AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F5F2;
+            color: #333333;
+        }
+       .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+       .nav-link.active,.nav-link:hover {
+            color: #60A5FA;
+            border-bottom-color: #60A5FA;
+        }
+       .tab-btn {
+            transition: all 0.3s ease;
+        }
+       .tab-btn.active {
+            background-color: #60A5FA;
+            color: white;
+            border-color: #60A5FA;
+        }
+       .modal {
+            transition: opacity 0.3s ease;
+        }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+       .prose {
+            max-width: 65ch;
+        }
+       .prose code {
+            background-color: #f3f4f6;
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+       }
+       .prose pre {
+            background-color: #1f2937;
+            color: #d1d5db;
+            padding: 1em;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+       }
+       .prose pre code {
+            background-color: transparent;
+            padding: 0;
+            margin: 0;
+            font-size: 100%;
+            border-radius: 0;
+       }
+       details > summary {
+            cursor: pointer;
+            list-style: none;
+       }
+       details > summary::-webkit-details-marker {
+            display: none;
+       }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-gray-800">Python for AI</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#milestone1" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Core Concepts</a>
+                        <a href="#milestone_practice" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Practice</a>
+                        <a href="#milestone2" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">AI Toolkit</a>
+                        <a href="#milestone3" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Classical ML</a>
+                        <a href="#milestone4" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Deep Learning</a>
+                        <a href="#milestone_pro_setup" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Pro Setup</a>
+                        <a href="#milestone5" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Projects</a>
+                    </div>
+                </div>
+                 <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#milestone1" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Core Concepts</a>
+                <a href="#milestone_practice" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Practice</a>
+                <a href="#milestone2" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">AI Toolkit</a>
+                <a href="#milestone3" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Classical ML</a>
+                <a href="#milestone4" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Deep Learning</a>
+                <a href="#milestone_pro_setup" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Pro Setup</a>
+                <a href="#milestone5" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Projects</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <section class="text-center mb-16">
+            <h2 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">Your Comprehensive Journey into AI with Python</h2>
+            <p class="mt-6 text-lg leading-8 text-gray-600 max-w-3xl mx-auto">This guide transforms the dense world of AI development into an approachable, step-by-step roadmap. Navigate through the key milestones of Python programming, from foundational syntax to building advanced deep learning models. Use the navigation above or scroll to begin your journey.</p>
+        </section>
+
+        <section id="milestone1" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Milestone 1</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">The Python Foundation</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Master the fundamental building blocks of Python. This section covers the core syntax, data structures, and programming logic that are essential for any AI application. Understanding these concepts is the first and most critical step.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="core">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="core-intro">Intro & Setup</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="core-data">Data Types & Structures</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="core-logic">Control Flow & Functions</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="core-oop">Object-Oriented Programming</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="core">
+                    <div id="core-intro" class="tab-pane active">
+                        <h4>What is Python?</h4>
+                        <p>Python is a high-level, interpreted programming language created by Guido van Rossum and first released in 1991. Its design philosophy emphasizes code readability with its notable use of significant whitespace. It's "interpreted," meaning code is executed line-by-line, which makes debugging easier and development faster.</p>
+                        <h4>Why is Python Ideal for AI?</h4>
+                        <ul>
+                            <li><strong>Simplicity and Readability:</strong> Python's syntax is clean and intuitive, resembling plain English. This lowers the barrier to entry and allows developers and researchers to focus on solving complex AI problems rather than wrestling with complex code.</li>
+                            <li><strong>Extensive Libraries:</strong> This is Python's superpower for AI. A rich ecosystem of specialized libraries like TensorFlow, PyTorch, Scikit-learn, NumPy, and Pandas provides pre-built, highly-optimized tools for nearly every AI task imaginable.</li>
+                            <li><strong>Strong Community Support:</strong> Python has a massive, active global community. This means abundant tutorials, forums (like Stack Overflow), and open-source projects are available, ensuring you're never coding in isolation.</li>
+                            <li><strong>Flexibility and Integration:</strong> Python integrates easily with other languages (like C++ for performance-critical parts) and is excellent as a "glue" language, making it perfect for building end-to-end AI applications.</li>
+                        </ul>
+                        <h4>Installation and IDEs</h4>
+                        <p>Before you start, you need Python installed and a place to write your code (an Integrated Development Environment, or IDE). The most popular IDEs for AI development are:</p>
+                        <ul>
+                            <li><strong>VS Code:</strong> A lightweight, highly extensible code editor with excellent Python and Jupyter Notebook support. It's a great all-rounder.</li>
+                            <li><strong>PyCharm:</strong> A powerful, feature-rich IDE specifically for Python. It has excellent debugging tools and project management features, with a free Community edition.</li>
+                            <li><strong>Jupyter Notebook/Lab:</strong> A web-based interactive environment perfect for data exploration, visualization, and experimentation. It allows you to mix code, text, and plots in a single document.</li>
+                        </ul>
+                    </div>
+                    <div id="core-data" class="tab-pane hidden">
+                        <h4>Variables, Data Types, and Operators</h4>
+                        <p>At its core, programming is about manipulating data. Variables are names that store data values. The type of data determines what you can do with it.</p>
+                        <ul>
+                            <li><strong>Numeric Types:</strong> <code>int</code> (e.g., <code>100</code>) for whole numbers, <code>float</code> (e.g., <code>99.9</code>) for decimals. These are the backbone of all numerical calculations in AI, from feature values to model weights.</li>
+                            <li><strong>Text Type:</strong> <code>str</code> (e.g., <code>"Hello AI"</code>) for text. Essential for Natural Language Processing (NLP). F-strings (e.g., <code>f"Value is {my_variable}"</code>) are a modern way to format strings, crucial for creating dynamic prompts for LLMs.</li>
+                            <li><strong>Boolean Type:</strong> <code>bool</code> represents <code>True</code> or <code>False</code>. Used for logical operations and control flow.</li>
+                        </ul>
+                        <h4>Essential Data Structures</h4>
+                        <p>Data structures organize and store collections of data. Choosing the right one is key to writing efficient AI code.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Structure</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">AI Use Case</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="hover:bg-blue-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium">List</td>
+                                        <td class="px-6 py-4">Ordered, changeable collection. <code>[1, "apple", 3.14]</code></td>
+                                        <td class="px-6 py-4">Storing a sequence of features for a data point or a batch of training examples.</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium">Tuple</td>
+                                        <td class="px-6 py-4">Ordered, unchangeable collection. <code>(10, 20)</code></td>
+                                        <td class="px-6 py-4">Representing fixed data like image dimensions or coordinates. Can be used as dictionary keys.</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium">Dictionary</td>
+                                        <td class="px-6 py-4">Unordered key-value pairs. <code>{'name': 'Alex', 'age': 30}</code></td>
+                                        <td class="px-6 py-4">Storing model hyperparameters, configuration settings, or mapping class labels to integer indices.</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium">Set</td>
+                                        <td class="px-6 py-4">Unordered, unindexed, no duplicates. <code>{"apple", "banana"}</code></td>
+                                        <td class="px-6 py-4">Creating a vocabulary of unique words from a text corpus in NLP.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="core-logic" class="tab-pane hidden">
+                        <h4>Control Structures: Making Decisions and Repeating Tasks</h4>
+                        <p>Control structures allow your program to execute code conditionally or repetitively, forming the logic of your algorithms.</p>
+                        <ul>
+                            <li><strong>Conditional Statements (<code>if</code>, <code>elif</code>, <code>else</code>):</strong> Execute different blocks of code based on whether a condition is true or false. In AI, this can be used to apply different preprocessing steps based on a feature's value or to check for model convergence.</li>
+                            <li><strong>Loops (<code>for</code>, <code>while</code>):</strong> Repeat a block of code. <code>for</code> loops are used to iterate over a sequence (like a list of data points for training), while <code>while</code> loops run as long as a condition is true (e.g., train until error is below a threshold).</li>
+                        </ul>
+                        <h4>Functions and Modules: Writing Reusable Code</h4>
+                        <p>Functions are named, reusable blocks of code that perform a specific task. They are the cornerstone of writing clean, modular, and maintainable programs.</p>
+                        <pre><code>def calculate_accuracy(y_true, y_pred):
+    # AI Use Case: A function to calculate a common performance metric.
+    correct_predictions = sum(t == p for t, p in zip(y_true, y_pred))
+    return correct_predictions / len(y_true)</code></pre>
+                        <p>Modules are simply Python files (<code>.py</code>) containing functions and variables. You can import them into other scripts to reuse code across your project, promoting organization.</p>
+                        <h4>File and Exception Handling</h4>
+                        <ul>
+                            <li><strong>File Handling:</strong> AI models need data. You'll often need to read data from files (like CSVs or text files) and write results back. Python's built-in <code>open()</code> function is used for this.</li>
+                            <li><strong>Exception Handling (<code>try...except</code>):</strong> Real-world code can fail. Exception handling allows your program to gracefully manage errors (e.g., a file not found, a division by zero during calculation) without crashing. This is crucial for building robust AI pipelines.</li>
+                        </ul>
+                    </div>
+                    <div id="core-oop" class="tab-pane hidden">
+                        <h4>Object-Oriented Programming (OOP): Structuring Complex Systems</h4>
+                        <p>OOP is a programming paradigm that organizes code around "objects," which bundle data (attributes) and behavior (methods). It's not just an advanced topic; it's the fundamental design pattern of all major AI libraries like Scikit-learn, Keras, and PyTorch.</p>
+                        <p>To create a custom neural network layer or a custom data loader, you must define a <code>class</code>. A <code>class</code> is a blueprint, and an <code>object</code> is an instance created from that blueprint.</p>
+                        <pre><code># AI Use Case: A simple blueprint for a machine learning model
+class SimpleClassifier:
+    def __init__(self, model_type="logistic_regression"):
+        self.model_type = model_type
+        self.is_trained = False
+
+    def train(self, data):
+        print(f"Training a {self.model_type} model...")
+        #... training logic would go here...
+        self.is_trained = True
+
+    def predict(self, new_data):
+        if not self.is_trained:
+            return "Model is not trained yet."
+        #... prediction logic...
+        return "Prediction"
+
+# Create an object (instance) from the class
+my_model = SimpleClassifier()
+# my_model.train(training_data) # Example call</code></pre>
+                        <h4>The Four Pillars of OOP in AI</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg bg-blue-50">
+                                <h5 class="font-bold">Encapsulation</h5>
+                                <p class="text-sm">Bundling data and methods. A <code>DataLoader</code> class encapsulates all the logic for finding, loading, and batching data, hiding the complexity.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-green-50">
+                                <h5 class="font-bold">Inheritance</h5>
+                                <p class="text-sm">Creating new classes from existing ones. To create a custom PyTorch model, your class must inherit from <code>torch.nn.Module</code>, gaining all its functionality.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-yellow-50">
+                                <h5 class="font-bold">Polymorphism</h5>
+                                <p class="text-sm">Using a single interface for different objects. In Scikit-learn, all models have a <code>.fit()</code> method, whether it's a <code>LogisticRegression</code> or a <code>RandomForest</code>.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-red-50">
+                                <h5 class="font-bold">Abstraction</h5>
+                                <p class="text-sm">Hiding implementation details. Keras provides a simple <code>model.add(Dense(64))</code> interface, abstracting away the complex tensor math.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milestone_practice" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">New</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">Problem-Solving Practice</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Theory is important, but practice is essential. Solidify your understanding of Python's core concepts by tackling these problems. Try to solve them on your own before looking at the solution.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="practice">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="practice-beginner">Beginner Problems</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="practice-intermediate">Intermediate Problems</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="practice">
+                    <div id="practice-beginner" class="tab-pane active space-y-6">
+                        <div>
+                            <h5>Question 1: Word Frequency Counter</h5>
+                            <p>Write a function that takes a string of text and returns a dictionary where the keys are the unique words in the text and the values are the number of times each word appeared. The function should be case-insensitive and ignore punctuation.</p>
+                            <details class="mt-2">
+                                <summary class="font-semibold text-blue-600">Click to see solution</summary>
+                                <div class="mt-2 p-4 bg-gray-50 rounded-lg">
+                                    <pre><code>import re
+from collections import Counter
+
+def count_word_frequency(text):
+    # Convert to lowercase
+    text = text.lower()
+    # Remove all punctuation using regex
+    text = re.sub(r'[^\w\s]', '', text)
+    # Split the text into a list of words
+    words = text.split()
+    # Use collections.Counter to count frequencies
+    word_counts = Counter(words)
+    return dict(word_counts)
+
+# Example usage:
+text_sample = "The cat sat on the mat. The cat is very fluffy."
+print(count_word_frequency(text_sample))
+# Expected Output: {'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'is': 1, 'very': 1, 'fluffy': 1}</code></pre>
+                                    <h6>Explanation:</h6>
+                                    <ol>
+                                        <li>We import the <code>re</code> module for regular expressions to handle punctuation and <code>collections.Counter</code> for efficient counting.</li>
+                                        <li>The text is converted to lowercase to ensure words like "The" and "the" are treated as the same word.</li>
+                                        <li><code>re.sub(r'[^\w\s]', '', text)</code> removes anything that is not a word character (<code>\w</code>) or whitespace (<code>\s</code>).</li>
+                                        <li>The cleaned text is split into a list of words.</li>
+                                        <li><code>Counter(words)</code> creates a special dictionary-like object that automatically counts the items in the list. We convert it back to a regular dictionary before returning. This is a very common task in NLP preprocessing.</li>
+                                    </ol>
+                                </div>
+                            </details>
+                        </div>
+                        <div>
+                            <h5>Question 2: List Comprehension for Filtering</h5>
+                            <p>You have a list of dictionaries, where each dictionary represents a student with a name and a score. Use a list comprehension to create a new list containing only the names of students who scored 80 or higher.</p>
+                            <details class="mt-2">
+                                <summary class="font-semibold text-blue-600">Click to see solution</summary>
+                                <div class="mt-2 p-4 bg-gray-50 rounded-lg">
+                                    <pre><code>students = [
+    {'name': 'Alice', 'score': 85},
+    {'name': 'Bob', 'score': 72},
+    {'name': 'Charlie', 'score': 95},
+    {'name': 'David', 'score': 68},
+    {'name': 'Eve', 'score': 88}
+]
+
+high_scorers = [student['name'] for student in students if student['score'] >= 80]
+
+print(high_scorers)
+# Expected Output: ['Alice', 'Charlie', 'Eve']</code></pre>
+                                    <h6>Explanation:</h6>
+                                    <p>List comprehensions provide a concise way to create lists. The expression <code>[student['name'] for student in students if student['score'] >= 80]</code> can be broken down:</p>
+                                    <ul>
+                                        <li><code>for student in students</code>: This iterates through each dictionary in the <code>students</code> list.</li>
+                                        <li><code>if student['score'] >= 80</code>: This is a filter. The expression will only proceed for students who meet this condition.</li>
+                                        <li><code>student['name']</code>: This is the output expression. For each student that passes the filter, their name is added to the new list.</li>
+                                    </ul>
+                                    <p>This is much more readable and efficient than writing an equivalent <code>for</code> loop with an <code>if</code> statement inside.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div id="practice-intermediate" class="tab-pane hidden space-y-6">
+                        <div>
+                            <h5>Question 1: Data Normalization Function</h5>
+                            <p>In machine learning, it's common to normalize data to a 0-1 range. Write a function that takes a list of numbers and returns a new list where the numbers are scaled to be between 0 and 1. The formula for min-max normalization is: <code>(x - min) / (max - min)</code>.</p>
+                            <details class="mt-2">
+                                <summary class="font-semibold text-blue-600">Click to see solution</summary>
+                                <div class="mt-2 p-4 bg-gray-50 rounded-lg">
+                                    <pre><code>def normalize_data(data):
+    if not data:
+        return []
+    
+    min_val = min(data)
+    max_val = max(data)
+    
+    # Handle the case where all elements are the same
+    if min_val == max_val:
+        return [0.0 for _ in data]
+        
+    return [(x - min_val) / (max_val - min_val) for x in data]
+
+# Example usage:
+feature_data = [10, 20, 50, 80, 100]
+normalized = normalize_data(feature_data)
+print(normalized)
+# Expected Output: [0.0, 0.111..., 0.444..., 0.777..., 1.0]</code></pre>
+                                    <h6>Explanation:</h6>
+                                    <ol>
+                                        <li>The function first handles edge cases: an empty list should return an empty list.</li>
+                                        <li>It finds the minimum and maximum values in the list.</li>
+                                        <li>A crucial edge case is when all numbers in the list are the same. In this case, <code>max_val - min_val</code> would be zero, causing a <code>ZeroDivisionError</code>. We handle this by returning a list of zeros.</li>
+                                        <li>A list comprehension is used to apply the normalization formula to each element <code>x</code> in the original data list. This is a practical example of a common preprocessing step in AI.</li>
+                                    </ol>
+                                </div>
+                            </details>
+                        </div>
+                        <div>
+                            <h5>Question 2: Simple Data Aggregator Class</h5>
+                            <p>Create a Python class called <code>DataAggregator</code>. It should have methods to <code>add_value(value)</code> and to calculate the <code>mean()</code> and <code>std_dev()</code> (standard deviation) of all the values added. This simulates how you might collect and analyze streaming data.</p>
+                            <details class="mt-2">
+                                <summary class="font-semibold text-blue-600">Click to see solution</summary>
+                                <div class="mt-2 p-4 bg-gray-50 rounded-lg">
+                                    <pre><code>import math
+
+class DataAggregator:
+    def __init__(self):
+        self.values = []
+
+    def add_value(self, value):
+        if isinstance(value, (int, float)):
+            self.values.append(value)
+        else:
+            print("Warning: Only numeric values can be added.")
+
+    def mean(self):
+        if not self.values:
+            return 0
+        return sum(self.values) / len(self.values)
+
+    def std_dev(self):
+        if len(self.values) < 2:
+            return 0 # Standard deviation requires at least 2 points
+        
+        mu = self.mean()
+        variance = sum([(x - mu) ** 2 for x in self.values]) / (len(self.values) - 1) # Sample std dev
+        return math.sqrt(variance)
+
+# Example usage:
+aggregator = DataAggregator()
+aggregator.add_value(10)
+aggregator.add_value(20)
+aggregator.add_value(30)
+aggregator.add_value(40)
+aggregator.add_value(50)
+
+print(f"Mean: {aggregator.mean()}")
+print(f"Standard Deviation: {aggregator.std_dev()}")
+# Expected Output: Mean: 30.0, Standard Deviation: 15.811...</code></pre>
+                                    <h6>Explanation:</h6>
+                                    <ol>
+                                        <li><strong><code>__init__</code></strong>: The constructor initializes an empty list <code>self.values</code> to store the numbers. This is the object's state.</li>
+                                        <li><strong><code>add_value</code></strong>: This method appends a new value to the list. It includes a basic type check to ensure only numbers are added.</li>
+                                        <li><strong><code>mean</code></strong>: This method calculates the arithmetic mean. It checks if the list is empty to avoid a <code>ZeroDivisionError</code>.</li>
+                                        <li><strong><code>std_dev</code></strong>: This calculates the sample standard deviation. It checks if there are enough data points (at least 2). It first calculates the mean, then the variance, and finally returns the square root of the variance. This demonstrates how OOP can encapsulate both data (<code>self.values</code>) and the operations on that data within a single, organized unit.</li>
+                                    </ol>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milestone2" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Milestone 2</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">The Data Scientist's Toolkit</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Learn the essential libraries that form the bedrock of AI in Python. NumPy provides high-performance numerical computation, Pandas masters data manipulation, and Matplotlib/Seaborn bring your data to life with visualization.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                 <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="toolkit">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="toolkit-numpy">NumPy</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="toolkit-pandas">Pandas</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="toolkit-viz">Visualization</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="toolkit">
+                    <div id="toolkit-numpy" class="tab-pane active">
+                        <h4>NumPy: High-Performance Numerical Computation</h4>
+                        <p>NumPy (Numerical Python) is the fundamental package for scientific computing. Its core feature is the powerful N-dimensional array object (<code>ndarray</code>). AI is math-heavy, and NumPy makes operations on large arrays of numbers incredibly fast through vectorization—applying operations to entire arrays at once instead of using slow Python loops.</p>
+                        <p><strong>AI Use Case:</strong> An image is just a 3D array of numbers (height x width x color channels). NumPy is used to store and manipulate these images efficiently. For example, normalizing an image (scaling pixel values from 0-255 to 0-1) is a one-line vectorized operation.</p>
+                        <pre><code>import numpy as np
+# A 2x2 image with pixel values from 0-255
+image = np.array([[128, 200], [50, 255]])
+# Normalize the image with a single, fast operation
+normalized_image = image / 255.0</code></pre>
+                    </div>
+                    <div id="toolkit-pandas" class="tab-pane hidden">
+                        <h4>Pandas: Data Cleaning and Analysis</h4>
+                        <p>Pandas is the primary tool for working with structured, tabular data (like you'd find in a spreadsheet or database). Its main data structures are the <code>Series</code> (a single column) and the <code>DataFrame</code> (a 2D table). A huge part of any AI project is data wrangling—loading, cleaning, exploring, and preparing your data—and Pandas is the library for this job.</p>
+                        <p><strong>AI Use Case:</strong> Before training a model, you must clean your dataset. With Pandas, you can load a CSV file, identify and fill missing values (e.g., replacing missing 'age' with the average age), filter out irrelevant data, and create new features (feature engineering).</p>
+                        <pre><code>import pandas as pd
+# Assume a file 'titanic.csv' exists
+# df = pd.read_csv('titanic.csv')
+# # Fill missing Age values with the median
+# median_age = df['Age'].median()
+# df['Age'].fillna(median_age, inplace=True)
+# # Create a new feature
+# df['FamilySize'] = df['SibSp'] + df['Parch'] + 1</code></pre>
+                    </div>
+                    <div id="toolkit-viz" class="tab-pane hidden">
+                        <h4>Visualization with Matplotlib & Seaborn</h4>
+                        <p>Visualization is a critical diagnostic tool. Matplotlib is the foundational plotting library, offering deep control over every aspect of a figure. Seaborn is built on top of Matplotlib and provides a high-level interface for creating beautiful and informative statistical plots, working seamlessly with Pandas DataFrames.</p>
+                        <p><strong>AI Use Case:</strong> Before building a model, use a Seaborn <code>pairplot</code> to quickly visualize relationships between all features in your dataset. After training a classification model, use a <code>heatmap</code> to plot the confusion matrix, which shows you exactly where your model is making correct and incorrect predictions.</p>
+                        <pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+# Assuming 'iris_df' is a Pandas DataFrame
+# # Exploratory Data Analysis: Visualize relationships between features
+# sns.pairplot(iris_df, hue='species')
+# plt.show()</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milestone3" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Milestone 3</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">Building Predictive Models with Scikit-learn</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Dive into classical machine learning with Scikit-learn, the quintessential library for predictive modeling. Explore supervised learning (predicting an outcome) and unsupervised learning (finding hidden patterns).</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                 <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="ml">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="ml-classification">Classification</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="ml-regression">Regression</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="ml-clustering">Clustering</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="ml">
+                    <div id="ml-classification" class="tab-pane active">
+                        <h4>Classification: Predicting a Category</h4>
+                        <p><strong>Goal:</strong> Predict a discrete label (e.g., 'spam' vs 'not spam', 'cat' vs 'dog').</p>
+                        <p><strong>Common Algorithms:</strong></p>
+                        <ul>
+                            <li><strong>Logistic Regression:</strong> A linear model that predicts the probability of a class. Good as a baseline model.</li>
+                            <li><strong>Decision Trees:</strong> A flowchart-like model that is easy to interpret.</li>
+                            <li><strong>Random Forest:</strong> An ensemble of many decision trees that is more robust and accurate.</li>
+                            <li><strong>Support Vector Machines (SVM):</strong> A powerful algorithm that finds the optimal boundary between classes.</li>
+                        </ul>
+                        <p><strong>Evaluation:</strong> Accuracy alone can be misleading. Use a <strong>Confusion Matrix</strong>, and calculate <strong>Precision</strong> (of positive predictions, how many were correct?), <strong>Recall</strong> (of all actual positives, how many were found?), and <strong>F1-Score</strong> (a balance of both).</p>
+                    </div>
+                    <div id="ml-regression" class="tab-pane hidden">
+                        <h4>Regression: Predicting a Number</h4>
+                        <p><strong>Goal:</strong> Predict a continuous, numerical value (e.g., house price, temperature).</p>
+                        <p><strong>Common Algorithms:</strong></p>
+                        <ul>
+                            <li><strong>Linear Regression:</strong> Fits a straight line to the data to model the relationship between variables.</li>
+                            <li><strong>Ridge & Lasso Regression:</strong> Variations of linear regression that add regularization to prevent overfitting, especially when you have many features.</li>
+                        </ul>
+                        <p><strong>Evaluation:</strong> Use <strong>Mean Squared Error (MSE)</strong> to measure the average squared difference between predicted and actual values. <strong>R-squared (R²)</strong> indicates the proportion of variance in the target that is predictable from the features.</p>
+                    </div>
+                    <div id="ml-clustering" class="tab-pane hidden">
+                        <h4>Clustering: Finding Hidden Groups</h4>
+                        <p><strong>Goal:</strong> An unsupervised learning task to discover inherent groupings in unlabeled data (e.g., customer segmentation).</p>
+                        <p><strong>Common Algorithms:</strong></p>
+                        <ul>
+                            <li><strong>K-Means:</strong> Partitions data into a pre-specified number (K) of clusters.</li>
+                            <li><strong>DBSCAN:</strong> A density-based algorithm that can find arbitrarily shaped clusters and identify outliers.</li>
+                            <li><strong>Hierarchical Clustering:</strong> Builds a tree of clusters, which can be visualized as a dendrogram.</li>
+                        </ul>
+                        <p><strong>Evaluation:</strong> Since there are no true labels, evaluation is more complex. The <strong>Silhouette Score</strong> is a common metric that measures how well-separated the clusters are. A score closer to 1 is better.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milestone4" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Milestone 4</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">The Frontier: Deep Learning</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Deep learning uses multi-layered neural networks to solve complex problems in image recognition, NLP, and more. Choosing between the two leading frameworks, TensorFlow and PyTorch, is a key decision for any aspiring deep learning engineer.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="dl">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="dl-concepts">Core Architectures</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="dl-frameworks">Frameworks & Libraries</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="dl">
+                    <div id="dl-concepts" class="tab-pane active">
+                        <h4>Core Neural Network Architectures</h4>
+                        <p>Different problems require different types of neural networks. Understanding the main architectures is key to selecting the right tool for the job.</p>
+                        <ul>
+                            <li><strong class="text-blue-600">CNNs (Convolutional Neural Networks):</strong> The go-to for image data. They use convolutional filters to automatically learn spatial hierarchies of features, from simple edges in early layers to complex objects in deeper layers. Essential for image classification and object detection.</li>
+                            <li><strong class="text-blue-600">RNNs (Recurrent Neural Networks):</strong> Designed for sequential data like text or time series. They have a "memory" (hidden state) that allows them to process sequences step-by-step, remembering past information. LSTMs and GRUs are advanced variants that solve the short-term memory problem of simple RNNs.</li>
+                            <li><strong class="text-blue-600">Transformers:</strong> The state-of-the-art for NLP. Unlike RNNs, they process entire sequences at once using a mechanism called "self-attention," allowing them to weigh the importance of different words in the input. This architecture is the basis for models like GPT and BERT.</li>
+                        </ul>
+                    </div>
+                    <div id="dl-frameworks" class="tab-pane hidden">
+                        <h4 class="text-xl font-semibold mb-2 text-center">TensorFlow vs. PyTorch: A Strategic Choice</h4>
+                        <p class="text-gray-600 mb-6 text-center max-w-3xl mx-auto">TensorFlow (with Keras) excels in production with a robust ecosystem (TFX, TF Lite). PyTorch is favored in research for its flexibility and Pythonic feel, making it easier to prototype new ideas.</p>
+                        <div class="chart-container">
+                            <canvas id="tfVsPytorchChart"></canvas>
+                        </div>
+                        <h4 class="mt-8">Other Essential AI Libraries</h4>
+                        <ul>
+                            <li><strong>Scikit-learn:</strong> The gold standard for classical machine learning. Provides a huge range of algorithms for classification, regression, and clustering with a simple, consistent API.</li>
+                            <li><strong>Keras:</strong> A high-level API that runs on top of TensorFlow (and other backends). It's designed for fast experimentation and is known for being user-friendly, making it a great starting point for deep learning.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="milestone_pro_setup" class="milestone pt-16 -mt-16 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Professional Setup</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">Structuring AI Projects</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Moving from scripts to projects requires professional practices. Learn how to manage dependencies with virtual environments, structure your project files, and securely handle API keys for services like OpenAI.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="mb-4 border-b border-gray-200">
+                    <nav class="flex flex-wrap -mb-px" aria-label="Tabs" data-tab-group="pro">
+                        <button class="tab-btn active shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="pro-env">Virtual Environments</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="pro-structure">Project Structure</button>
+                        <button class="tab-btn shrink-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium" data-tab="pro-api">API Integration</button>
+                    </nav>
+                </div>
+                <div class="tab-content prose max-w-none" data-tab-group="pro">
+                    <div id="pro-env" class="tab-pane active">
+                        <h4>Virtual Environments: Isolating Your Projects</h4>
+                        <p>A virtual environment is an isolated Python setup that allows each project to have its own set of dependencies and package versions. This prevents conflicts between projects (e.g., Project A needs TensorFlow 2.10, but Project B needs 2.15). It is a critical best practice.</p>
+                        <p><strong>Using <code>venv</code> (built-in):</strong></p>
+                        <pre><code># 1. Create an environment named 'myenv'
+python3 -m venv myenv
+# 2. Activate it (macOS/Linux)
+source myenv/bin/activate
+# 2. Activate it (Windows)
+.\\myenv\\Scripts\\activate
+# 3. Install packages
+pip install numpy pandas
+# 4. Deactivate when done
+deactivate</code></pre>
+                        <p><strong>Using <code>conda</code> (from Anaconda):</strong></p>
+                        <pre><code># 1. Create an environment named 'myenv' with Python 3.9
+conda create --name myenv python=3.9
+# 2. Activate it
+conda activate myenv
+# 3. Install packages
+conda install numpy pandas
+# 4. Deactivate when done
+conda deactivate</code></pre>
+                    </div>
+                    <div id="pro-structure" class="tab-pane hidden">
+                        <h4>Best Practices for Project Structure</h4>
+                        <p>A well-organized project is easier to understand, maintain, and share. While structures can vary, a good starting point for an AI project looks like this:</p>
+                        <pre><code>my_ai_project/
+├── data/
+│   ├── raw/          # Original, immutable data
+│   └── processed/    # Cleaned and preprocessed data
+├── notebooks/        # Jupyter notebooks for exploration
+├── src/              # Source code
+│   ├── __init__.py
+│   ├── data_processing.py
+│   ├── model.py
+│   └── train.py
+├── tests/            # Unit tests for your code
+├──.gitignore        # Files to ignore for version control
+├── requirements.txt  # Project dependencies
+└── README.md         # Project description and instructions</code></pre>
+                        <ul>
+                            <li><strong>Modular Code:</strong> Break your code into logical modules (e.g., one for data loading, one for model definition, one for training).</li>
+                            <li><strong>Version Control:</strong> Use Git to track changes to your code. This is essential for collaboration and for rolling back to previous versions if something breaks.</li>
+                            <li><strong>Dependency Management:</strong> List all required packages in a <code>requirements.txt</code> file. This makes it easy for others (or your future self) to set up the project.</li>
+                        </ul>
+                    </div>
+                    <div id="pro-api" class="tab-pane hidden">
+                        <h4>API Integration: Bringing Your Model to Life</h4>
+                        <p>An AI model is most useful when it can be accessed by other applications. This is typically done by wrapping it in a web API.</p>
+                        <ul>
+                            <li><strong>Backend Frameworks:</strong> Python frameworks like <strong>Flask</strong> or <strong>FastAPI</strong> are used to create API endpoints. A frontend application (built in any language) can then send data (e.g., user input) to your API endpoint, which passes it to your Python model, gets a prediction, and sends the result back.</li>
+                            <li><strong>Using LLM APIs:</strong> Many modern AI applications integrate with Large Language Models (LLMs) like OpenAI's GPT. Your Python script can make API calls to these services, sending a prompt and receiving a generated response.</li>
+                        </ul>
+                        <h4>Securely Managing API Keys</h4>
+                        <p><strong>Never hard-code API keys in your script!</strong> If you commit this code to a public repository like GitHub, your key will be exposed and can be abused. The best practice is to use environment variables.</p>
+                        <ol>
+                            <li><strong>Install <code>python-dotenv</code>:</strong> <code>pip install python-dotenv</code></li>
+                            <li><strong>Create a <code>.env</code> file:</strong> In your project's root directory, create a file named <code>.env</code>.</li>
+                            <li><strong>Add your key to <code>.env</code>:</strong> <code>OPENAI_API_KEY="your_secret_key_here"</code></li>
+                            <li><strong>Add <code>.env</code> to <code>.gitignore</code>:</strong> Create a <code>.gitignore</code> file and add <code>.env</code> to it. This prevents Git from ever tracking the file.</li>
+                            <li><strong>Load the key in your Python code:</strong></li>
+                        </ol>
+                        <pre><code>import os
+from dotenv import load_dotenv
+
+# Load variables from .env file
+load_dotenv()
+
+# Access the API key
+api_key = os.getenv("OPENAI_API_KEY")
+
+# Now you can use the api_key safely
+# client = OpenAI(api_key=api_key)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milestone5" class="milestone pt-16 -mt-16">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Milestone 5</span>
+                <h3 class="text-3xl font-bold text-gray-900 mt-2">From Theory to Practice: AI Projects</h3>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">The best way to learn is by doing. This section provides a roadmap of projects, from beginner-friendly exercises to advanced blueprints. Click on a card to see the project details and get started.</p>
+            </div>
+            
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </section>
+    </main>
+
+    <div id="project-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                    <button id="modal-close" class="text-gray-500 hover:text-gray-800 text-2xl leading-none">&times;</button>
+                </div>
+                <div id="modal-content" class="mt-4 text-gray-600 prose max-w-none"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-8 mt-16 border-t border-gray-200">
+        <p class="text-sm text-gray-500">An Interactive Guide to AI with Python.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Data ---
+            const projects = [
+                {
+                    title: "Iris Flower Classification",
+                    complexity: "Beginner",
+                    color: "bg-green-100",
+                    textColor: "text-green-800",
+                    objective: "Classify Iris flowers into one of three species based on sepal and petal measurements. The 'Hello, World!' of machine learning.",
+                    concepts: "Data Exploration, Supervised Learning (Classification), Model Comparison, Scikit-learn API.",
+                    libraries: "Pandas, Seaborn, Scikit-learn",
+                    workflow: `1. <strong>Load Data:</strong> Load the built-in Iris dataset from Scikit-learn and convert it to a Pandas DataFrame.<br>2. <strong>Explore Data:</strong> Use Pandas <code>.head()</code> and <code>.describe()</code> to inspect the data. Use Seaborn's <code>pairplot</code> to visualize feature separation and identify relationships.<br>3. <strong>Split Data:</strong> Use Scikit-learn's <code>train_test_split</code> to divide the data into training (80%) and testing (20%) sets.<br>4. <strong>Train Models:</strong> Train several classifiers like <code>KNeighborsClassifier</code>, <code>SVC</code>, and <code>DecisionTreeClassifier</code> on the training data.<br>5. <strong>Evaluate:</strong> Use the trained models to make predictions on the test set. Evaluate performance using <code>accuracy_score</code> and a <code>classification_report</code> to see precision and recall.`
+                },
+                {
+                    title: "Titanic Survival Prediction",
+                    complexity: "Beginner",
+                    color: "bg-green-100",
+                    textColor: "text-green-800",
+                    objective: "Predict whether a passenger on the Titanic survived. A classic project focused on data cleaning and feature engineering.",
+                    concepts: "Data Cleaning, Feature Engineering, Handling Missing Values, Classification.",
+                    libraries: "Pandas, Seaborn, Scikit-learn",
+                    workflow: `1. <strong>Load Data:</strong> Load <code>train.csv</code> with Pandas. Use <code>.info()</code> and <code>.isnull().sum()</code> to find missing data in 'Age', 'Cabin', etc.<br>2. <strong>Explore Data:</strong> Use Seaborn to create bar charts showing survival rates by 'Sex' and 'Pclass' to find patterns.<br>3. <strong>Feature Engineering:</strong> Impute missing 'Age' values (e.g., with the median). Convert 'Sex' to a numerical feature (0/1). Create a 'FamilySize' feature from 'SibSp' and 'Parch'. Extract titles like 'Mr' or 'Miss' from the 'Name' column.<br>4. <strong>Train Model:</strong> After cleaning, split the data and train a <code>RandomForestClassifier</code>.<br>5. <strong>Evaluate:</strong> Assess the model's performance on the test set using accuracy and a confusion matrix.`
+                },
+                {
+                    title: "Stock Price Forecasting",
+                    complexity: "Intermediate",
+                    color: "bg-yellow-100",
+                    textColor: "text-yellow-800",
+                    objective: "Predict the future price of a stock using its historical data. A great introduction to time series analysis.",
+                    concepts: "Time Series Analysis, Sequential Data, RNNs (LSTM/GRU), Data Normalization.",
+                    libraries: "Pandas, NumPy, TensorFlow/PyTorch",
+                    workflow: `1. <strong>Get Data:</strong> Fetch historical stock data (e.g., for AAPL) using a library like <code>yfinance</code>.<br>2. <strong>Preprocess:</strong> Normalize the 'Close' price data to a range between 0 and 1 using Scikit-learn's <code>MinMaxScaler</code>. This helps the LSTM model train better.<br>3. <strong>Create Sequences:</strong> Transform the data into sequences. For example, use the last 60 days of data as features (X) to predict the price on the 61st day (y).<br>4. <strong>Build LSTM Model:</strong> Use TensorFlow/Keras or PyTorch to build a model with LSTM layers followed by Dense layers to output the predicted price.<br>5. <strong>Train & Evaluate:</strong> Train the model on the sequences and then use it to predict prices on the test set. Plot the predictions against the actual prices to visualize performance.`
+                },
+                {
+                    title: "Image Caption Generator",
+                    complexity: "Advanced",
+                    color: "bg-red-100",
+                    textColor: "text-red-800",
+                    objective: "Generate a descriptive sentence for a given image. A multimodal project combining computer vision and NLP.",
+                    concepts: "CNNs, RNNs, Transfer Learning, Encoder-Decoder Architecture, Attention Mechanisms.",
+                    libraries: "NumPy, TensorFlow/PyTorch",
+                    workflow: `1. <strong>Architecture:</strong> Use an encoder-decoder model. The encoder is a pre-trained CNN (like VGG16 or InceptionV3) that extracts features from an image. The decoder is an RNN (like an LSTM) that generates the caption word-by-word.<br>2. <strong>Encoder:</strong> Load a pre-trained CNN from Keras or PyTorch and remove its final classification layer. Pass an image through it to get a feature vector.<br>3. <strong>Decoder:</strong> The image feature vector becomes the initial hidden state of the LSTM. The LSTM then generates the caption sequentially.<br>4. <strong>Data:</strong> Use a dataset like Flickr8k or MS COCO, which contains images paired with captions.<br>5. <strong>Training:</strong> Train the decoder to predict the next word in a caption, given the image features and the previous words.`
+                },
+                {
+                    title: "Real-Time Object Detection",
+                    complexity: "Advanced",
+                    color: "bg-red-100",
+                    textColor: "text-red-800",
+                    objective: "Identify and draw bounding boxes around objects in an image or live video stream.",
+                    concepts: "CNNs, Transfer Learning (YOLO), Bounding Box Regression, Non-Max Suppression.",
+                    libraries: "OpenCV, TensorFlow/PyTorch",
+                    workflow: `1. <strong>Choose Model:</strong> Use a pre-trained object detection model like YOLO (You Only Look Once) for its speed, which is ideal for real-time applications.<br>2. <strong>Setup Video Capture:</strong> Use the OpenCV library to capture video frames from a webcam.<br>3. <strong>Inference Loop:</strong> For each frame captured from the video stream, pass it to the YOLO model for inference.<br>4. <strong>Process Output:</strong> The model will return the class of detected objects (e.g., 'person', 'car') and the coordinates of their bounding boxes.<br>5. <strong>Display Results:</strong> Use OpenCV's drawing functions to draw the bounding boxes and labels on the frame before displaying it in a window.`
+                },
+                {
+                    title: "Generative Chatbot",
+                    complexity: "Advanced",
+                    color: "bg-red-100",
+                    textColor: "text-red-800",
+                    objective: "Build a conversational agent that can generate coherent and contextually relevant responses.",
+                    concepts: "NLP, Transformers, Sequence-to-Sequence Models, Fine-tuning LLMs.",
+                    libraries: "Transformers, PyTorch/TensorFlow",
+                    workflow: `1. <strong>Use Transformers Library:</strong> Leverage the Hugging Face <code>transformers</code> library, which provides easy access to thousands of pre-trained models.<br>2. <strong>Load Model:</strong> Load a pre-trained conversational model like Microsoft's DialoGPT or a powerful base model like Mistral-7B.<br>3. <strong>Fine-Tuning (Optional):</strong> To give the chatbot a specific persona or knowledge base, fine-tune the pre-trained model on a custom dataset (e.g., movie scripts, technical documentation).<br>4. <strong>Create Inference Pipeline:</strong> Set up a pipeline that takes user input, tokenizes it, feeds it to the model, and decodes the model's output back into human-readable text.<br>5. <strong>Build Interface:</strong> Create a simple command-line loop or a web interface (using Flask or Streamlit) to interact with the chatbot.`
+                }
+            ];
+
+            // --- Tab Functionality ---
+            const tabGroups = document.querySelectorAll('[data-tab-group]');
+            tabGroups.forEach(group => {
+                const buttons = group.querySelectorAll('.tab-btn');
+                const tabContainer = document.querySelector(`.tab-content[data-tab-group="${group.dataset.tabGroup}"]`);
+                if (!tabContainer) return;
+                const tabPanes = tabContainer.querySelectorAll('.tab-pane');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        buttons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+
+                        const tabId = button.dataset.tab;
+                        tabPanes.forEach(pane => {
+                            if (pane.id === tabId) {
+                                pane.classList.remove('hidden');
+                                pane.classList.add('active');
+                            } else {
+                                pane.classList.add('hidden');
+                                pane.classList.remove('active');
+                            }
+                        });
+                    });
+                });
+            });
+
+            // --- Navigation Highlighting on Scroll ---
+            const sections = document.querySelectorAll('.milestone');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            const href = link.getAttribute('href');
+                            if (href && href.includes(id)) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // --- Mobile Menu ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+
+            // --- Chart.js: TensorFlow vs PyTorch ---
+            const tfVsPytorchChartElement = document.getElementById('tfVsPytorchChart');
+            if (tfVsPytorchChartElement) {
+                const ctx = tfVsPytorchChartElement.getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Ease of Use', 'Deployment', 'Community', 'Performance', 'Debugging'],
+                        datasets: [{
+                            label: 'PyTorch',
+                            data: [9, 7, 8, 8, 9],
+                            backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1
+                        }, {
+                            label: 'TensorFlow',
+                            data: [7, 9, 9, 9, 7],
+                            backgroundColor: 'rgba(249, 115, 22, 0.7)',
+                            borderColor: 'rgba(249, 115, 22, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 10,
+                                title: { display: true, text: 'Relative Strength (out of 10)' }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Framework Comparison: PyTorch vs. TensorFlow',
+                                font: { size: 16 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.x !== null) {
+                                            label += `${context.parsed.x}/10`;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Project Cards and Modal ---
+            const projectGrid = document.getElementById('project-grid');
+            const modal = document.getElementById('project-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const modalClose = document.getElementById('modal-close');
+
+            projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = `project-card ${project.color} p-6 rounded-lg shadow-md cursor-pointer transform hover:-translate-y-1 transition-transform duration-300 flex flex-col`;
+                card.innerHTML = `
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-lg font-bold ${project.textColor}">${project.title}</h4>
+                            <span class="text-xs font-semibold ${project.textColor} bg-white/60 px-2 py-1 rounded-full">${project.complexity}</span>
+                        </div>
+                        <p class="text-sm ${project.textColor} opacity-80">${project.objective}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(project));
+                projectGrid.appendChild(card);
+            });
+
+            function openModal(project) {
+                modalTitle.textContent = project.title;
+                modalContent.innerHTML = `
+                    <p class="mb-2"><strong>Objective:</strong> ${project.objective}</p>
+                    <p class="mb-2"><strong>Core Concepts:</strong> ${project.concepts}</p>
+                    <p class="mb-4"><strong>Key Libraries:</strong> ${project.libraries}</p>
+                    <h5 class="font-semibold mb-2">Suggested Workflow:</h5>
+                    <div class="text-sm bg-gray-50 p-3 rounded-md">${project.workflow}</div>
+                `;
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
